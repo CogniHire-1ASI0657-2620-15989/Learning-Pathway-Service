@@ -24,6 +24,9 @@ def test_registers_learning_path_routes() -> None:
     certificate_collection_methods = set().union(
         *(route.methods or set() for route in app.routes if route.path == "/api/v1/certificates")
     )
+    certificate_detail_methods = set().union(
+        *(route.methods or set() for route in app.routes if route.path == "/api/v1/certificates/{certificate_id}")
+    )
 
     assert "/api/v1/learning-paths" in routes
     assert "/api/v1/learning-paths/{job_id}" in routes
@@ -34,3 +37,4 @@ def test_registers_learning_path_routes() -> None:
     assert "/api/v1/certificates/{certificate_id}/synchronization" in routes
     assert "GET" in certificate_collection_methods
     assert "POST" in certificate_collection_methods
+    assert "DELETE" in certificate_detail_methods

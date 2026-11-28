@@ -90,6 +90,12 @@ class DefaultCertificateCommandService(CertificateCommandService):
             raise ValueError("Learning path not found.")
         return await self._synchronize_if_approved(certificate, learning_path)
 
+    async def handle_delete(self, user_id: int, certificate_id: int) -> None:
+        deleted = await self._certificate_repository.delete_by_id_and_user(certificate_id, user_id)
+        if not deleted:
+            raise ValueError("Certificate not found.")
+        await self._commit()
+
     async def _synchronize_if_approved(self, certificate: Certificate, learning_path) -> Certificate:
         if certificate.status != CertificateStatus.APPROVED:
             return certificate
