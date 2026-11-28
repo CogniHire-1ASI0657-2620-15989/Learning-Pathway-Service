@@ -88,6 +88,7 @@ def get_certificate_validation_service() -> DefaultCertificateValidationService:
 
 
 def get_certificate_command_service(session: AsyncSession) -> DefaultCertificateCommandService:
+    settings = get_settings()
     return DefaultCertificateCommandService(
         validation_service=get_certificate_validation_service(),
         certificate_repository=SQLAlchemyCertificateRepository(session),
